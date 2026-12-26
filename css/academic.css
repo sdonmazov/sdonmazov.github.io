@@ -130,12 +130,23 @@ html:not(.has-menu) section + section { margin-top: 4rem; }
 
 .bio-photo, .artwork { float: right; margin: 0 0 2em 6%; width: 32%; }
 #about p, #research p { max-width: 66ch; text-wrap: pretty; }
-@media (min-width: 62rem) {
+#about > p:nth-of-type(-n+3) {
+  text-align: justify;
+  text-align-last: start;
+}
+@media (width > 42rem) {
   /* Keep a consistent text column beside the portrait and below it. */
   #about > p:nth-of-type(-n+3) {
     max-width: min(66ch, 62%);
-    font-size: min(1.2rem, 1.7vw);
-    text-align: justify;
+    font-size: clamp(1.0625rem, 1.7vw, 1.2rem);
+  }
+}
+@media (width < 62rem) {
+  #about > p:nth-of-type(-n+3) {
+    text-wrap: wrap;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 8 3 3;
   }
 }
 #research p:first-of-type { font: 400 clamp(1.42rem, 2.5vw, 2rem)/1.4 var(--serif); }
@@ -192,7 +203,6 @@ footer small { font-size: .875rem; }
   .office-hours .detail { margin-bottom: .5em; }
   h2 { margin-bottom: .6em; }
   .courses { font-size: 1.125rem; }
-  .bio-photo { width: 37%; margin: .35em 0 1em 1em; }
   #research { display: flex; flex-direction: column; }
   #research[hidden] { display: none; }
   .artwork { order: 1; margin: 1.5rem 0 0; width: min(100%, 360px); }
@@ -200,7 +210,13 @@ footer small { font-size: .875rem; }
 }
 @media (max-width: 380px) {
   nav a { font-size: .95rem; }
-  .bio-photo { float: none; width: 100%; margin: 0 0 1.2em; }
+}
+@media (max-width: 42rem) {
+  .bio-photo {
+    float: none;
+    width: min(100%, 360px);
+    margin: 0 auto 1.2em;
+  }
 }
 /* Align the homepage statement only when three lines fit comfortably. */
 @container (min-width: 29rem) {
