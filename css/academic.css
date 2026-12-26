@@ -129,27 +129,27 @@ html:not(.has-menu) section + section { margin-top: 4rem; }
 }
 
 .bio-photo, .artwork { float: right; margin: 0 0 2em 6%; width: 32%; }
+#about .profile-text a { white-space: nowrap; }
 #about p, #research p { max-width: 66ch; text-wrap: pretty; }
-#about > p:nth-of-type(-n+3) {
+:is(#about, #research) > .profile-text {
   text-align: justify;
   text-align-last: start;
 }
 @media (width > 42rem) {
   /* Keep a consistent text column beside the portrait and below it. */
-  #about > p:nth-of-type(-n+3) {
+  :is(#about, #research) > .profile-text {
     max-width: min(66ch, 62%);
     font-size: clamp(1.0625rem, 1.7vw, 1.2rem);
   }
 }
 @media (width < 62rem) {
-  #about > p:nth-of-type(-n+3) {
+  :is(#about, #research) > .profile-text {
     text-wrap: wrap;
     -webkit-hyphens: auto;
     hyphens: auto;
     hyphenate-limit-chars: 8 3 3;
   }
 }
-#research p:first-of-type { font: 400 clamp(1.42rem, 2.5vw, 2rem)/1.4 var(--serif); }
 .courses, .quizzes { list-style: none; margin: 0; padding: 0; }
 .courses li, .quizzes li { border-top: 1px solid var(--rule); }
 .courses a, .quizzes a {
@@ -205,6 +205,7 @@ footer small { font-size: .875rem; }
   .courses { font-size: 1.125rem; }
   #research { display: flex; flex-direction: column; }
   #research[hidden] { display: none; }
+  #research .profile-text { max-width: 66ch; }
   .artwork { order: 1; margin: 1.5rem 0 0; width: min(100%, 360px); }
   footer { padding-block: 16px; }
 }
