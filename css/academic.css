@@ -130,6 +130,14 @@ html:not(.has-menu) section + section { margin-top: 4rem; }
 
 .bio-photo, .artwork { float: right; margin: 0 0 2em 6%; width: 32%; }
 #about p, #research p { max-width: 66ch; text-wrap: pretty; }
+@media (min-width: 62rem) {
+  /* Keep a consistent text column beside the portrait and below it. */
+  #about > p:nth-of-type(-n+3) {
+    max-width: min(66ch, 62%);
+    font-size: min(1.2rem, 1.7vw);
+    text-align: justify;
+  }
+}
 #research p:first-of-type { font: 400 clamp(1.42rem, 2.5vw, 2rem)/1.4 var(--serif); }
 .courses, .quizzes { list-style: none; margin: 0; padding: 0; }
 .courses li, .quizzes li { border-top: 1px solid var(--rule); }
