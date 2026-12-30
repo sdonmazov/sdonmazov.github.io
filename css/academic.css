@@ -129,27 +129,42 @@ html:not(.has-menu) section + section { margin-top: 4rem; }
   stroke-linecap: round;
 }
 
-.bio-photo, .artwork { float: right; margin: 0 0 2em 6%; width: 32%; }
-#about .profile-text a { white-space: nowrap; }
-#about p, #research p { max-width: 66ch; text-wrap: pretty; }
-:is(#about, #research) > .profile-text {
-  text-align: justify;
-  text-align-last: start;
+.bio-layout, .research-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 35%;
+  column-gap: 6%;
+  align-items: start;
 }
-@media (width > 42rem) {
-  /* Keep a consistent text column beside the portrait and below it. */
-  :is(#about, #research) > .profile-text {
-    max-width: min(66ch, 62%);
-    font-size: clamp(1.0625rem, 1.7vw, 1.2rem);
+.bio-photo { width: min(100%, 236px); justify-self: center; }
+.keep-together, .bio-layout a { white-space: nowrap; }
+.profile-text { max-width: 68ch; text-wrap: pretty; }
+#research h2 {
+  margin-bottom: .45em;
+  font-size: clamp(1.42rem, 2.15vw, 1.75rem);
+  text-wrap: balance;
+}
+#research p + h2, .research-layout > div:last-child h2 { margin-top: 1.2em; }
+.decay-figure { margin: 0; max-width: 420px; }
+.decay-figure svg { display: block; width: 100%; height: auto; color: var(--accent); }
+.decay-figure figcaption {
+  border-top: 1px solid var(--rule);
+  padding-top: .85em;
+  margin-top: .75em;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+@media (min-width: 58rem) {
+  .profile-text {
+    font-size: clamp(1.075rem, 1.7vw, 1.2rem);
+    text-align: justify;
+    text-align-last: start;
   }
 }
-@media (width < 62rem) {
-  :is(#about, #research) > .profile-text {
-    text-wrap: wrap;
-    -webkit-hyphens: auto;
-    hyphens: auto;
-    hyphenate-limit-chars: 8 3 3;
-  }
+@media (width < 58rem) {
+  .research-layout { display: block; }
+  .research-layout > div { max-width: 68ch; }
+  .decay-figure { margin: 2rem auto 0; }
 }
 #publications h2 { margin-bottom: .65em; text-wrap: balance; }
 #publications h3 {
@@ -244,16 +259,12 @@ footer small { font-size: .875rem; }
   main { padding-block: 30px 45px; }
   .introduction { grid-template-columns: 1fr; gap: 26px; }
   .portrait { max-height: 310px; aspect-ratio: 1.55; object-fit: cover; object-position: right 60%; }
-  .introduction h1 { font-size: clamp(1.5rem, 5.5vw, 1.875rem); }
+  .introduction h1 { font-size: clamp(1.5rem, 5.5vw, 1.875rem); text-wrap: balance; }
   .contact { margin-top: 30px; grid-template-columns: 1fr; gap: 9px; }
   .contact h2 { grid-row: auto; margin-bottom: 5px; }
   .office-hours .detail { margin-bottom: .5em; }
   h2 { margin-bottom: .6em; }
   .courses { font-size: 1.125rem; }
-  #research { display: flex; flex-direction: column; }
-  #research[hidden] { display: none; }
-  #research .profile-text { max-width: 66ch; }
-  .artwork { order: 1; margin: 1.5rem 0 0; width: min(100%, 360px); }
   footer { padding-block: 16px; }
 }
 @media (max-width: 430px) {
@@ -262,16 +273,13 @@ footer small { font-size: .875rem; }
   .papers li { padding-left: .15em; }
   .papers p { font-size: 1.05rem; }
 }
-@media (max-width: 23rem) {
+@media (max-width: 32rem) {
   nav { display: grid; grid-template-columns: repeat(3, 1fr); }
-  nav a { min-height: 40px; justify-items: center; font-size: 1rem; }
+  nav a { min-height: 42px; justify-items: center; font-size: 1rem; }
 }
 @media (max-width: 42rem) {
-  .bio-photo {
-    float: none;
-    width: min(100%, 360px);
-    margin: 0 auto 1.2em;
-  }
+  .bio-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .bio-photo { grid-row: 1; width: min(55%, 190px); }
 }
 /* Align the homepage statement only when three lines fit comfortably. */
 @container (min-width: 29rem) {
